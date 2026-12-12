@@ -1,1 +1,4 @@
 /privado/
+node_modules/
+dist/
+.astro/

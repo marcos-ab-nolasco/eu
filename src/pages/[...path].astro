@@ -1,0 +1,164 @@
+---
+import { base, routes, posts, archive } from "../library";
+import Frame from "../Frame.astro";
+import "katex/dist/katex.min.css";
+export function getStaticPaths() {
+  return Object.entries(routes).flatMap(([lang, paths]) => [
+    ...paths.map((route, page) => ({
+      params: { path: route.slice(0, -1) || undefined },
+      props: { lang, page },
+    })),
+    ...posts
+      .filter((p) => p.lang === lang)
+      .map((post) => ({
+        params: { path: post.route.slice(0, -1) },
+        props: { lang, page: 1, post },
+      })),
+  ]);
+}
+const { lang, page, post } = Astro.props;
+const en = lang === "en";
+const t = (pt, english) => (en ? english : pt);
+const labels = en
+  ? ["Home", "Writing", "About"]
+  : ["Início", "Textos", "Sobre"];
+const entries = archive(lang);
+const months = [...new Set(entries.map((p) => p.day.slice(0, 7)))];
+const tags = [...new Set(entries.flatMap((p) => p.tags))].sort();
+const other = en ? "pt" : "en";
+const alternate =
+  posts.find((p) => p.slug === post?.slug && p.lang === other)?.route ??
+  routes[other][page];
+const format = (date, day = true) =>
+  date.toLocaleDateString(lang, {
+    timeZone: "UTC",
+    year: "numeric",
+    month: "long",
+    day: day ? "numeric" : undefined,
+  });
+const Content = post?.Content;
+---
+
+<Frame {lang} {labels} {page} {alternate} title={post?.title}>
+  {page === 0 && (
+    <section class="intro">
+      <h1>Marcos Nolasco</h1>
+      <p>
+        {t(
+          "Ampliado pela inteligência artificial.",
+          "Augmented by artificial intelligence.",
+        )}
+        <br />
+        {t("Movido pela imaginação.", "Driven by imagination.")}
+        <br />
+        {t("Inteiramente humano.", "Entirely human.")}
+      </p>
+    </section>
+  )}
+  {page === 2 && (
+    <article>
+      <h1>{labels[2]}</h1>
+      <p>
+        {t(
+          "Minha formação é em Física. Por enquanto, trabalho com programação.",
+          "My background is in physics. For now, I write software.",
+        )}
+      </p>
+      <p>
+        {t(
+          "Atualmente presto serviços de engenharia de software, usando e gerenciando agentes de inteligência artificial.",
+          "I currently provide software engineering services, using and managing AI agents.",
+        )}
+      </p>
+      <p>
+        {t(
+          "Interessa-me particularmente a relação entre conhecimento, imaginação e capacidade de realização. O que conseguimos conceber, o que conseguimos construir e a distância entre essas duas coisas.",
+          "I’m particularly interested in the relationship between knowledge, imagination and our ability to bring ideas to life. What we can imagine, what we can build and the distance between the two.",
+        )}
+      </p>
+      <p>
+        {t(
+          "Escrevo aqui sobre o que desperta minha curiosidade.",
+          "I write here about whatever sparks my curiosity.",
+        )}
+      </p>
+    </article>
+  )}
+  {post && (
+    <article>
+      <a href={base + routes[lang][1]}>← {labels[1]}</a>
+      <h1>{post.title}</h1>
+      <time datetime={post.day}>{format(post.published)}</time>
+      <Content />
+    </article>
+  )}
+  {!post && page !== 2 && (
+    <section>
+      <div class="heading">
+        {page === 0 ? (
+          <h2>{t("Textos recentes", "Recent writing")}</h2>
+        ) : (
+          <h1>{labels[1]}</h1>
+        )}
+        <a href={base + (page === 0 ? routes[lang][1] : "rss.xml")}>
+          {page === 0 ? t("Todos os textos →", "All writing →") : "RSS ↗"}
+        </a>
+      </div>
+      {page === 1 && entries.length > 0 && (
+        <div class="filters">
+          <select aria-label={t("Mês", "Month")}>
+            <option value="">{t("Todos os meses", "All months")}</option>
+            {months.map((m) => (
+              <option value={m}>{format(new Date(m + "-01"), false)}</option>
+            ))}
+          </select>
+          <select aria-label={t("Assunto", "Topic")}>
+            <option value="">{t("Todos os assuntos", "All topics")}</option>
+            {tags.map((tag) => (
+              <option>{tag}</option>
+            ))}
+          </select>
+        </div>
+      )}
+      {entries.slice(0, page === 0 ? 3 : undefined).map((p) => (
+        <a
+          class="entry"
+          href={base + p.route}
+          data-month={p.day.slice(0, 7)}
+          data-tags={JSON.stringify(p.tags)}
+        >
+          <span lang={p.lang}>
+            {p.title} {p.lang !== lang && <small>{p.lang.toUpperCase()}</small>}
+          </span>
+          <time datetime={p.day}>{format(p.published)}</time>
+        </a>
+      ))}
+      <p id="empty" hidden={entries.length > 0}>
+        {entries.length
+          ? t("Nenhum texto com esses filtros.", "No matching posts.")
+          : t("Ainda não há textos publicados.", "No posts yet.")}
+      </p>
+    </section>
+  )}
+</Frame>
+<script>
+  const [month, topic] = document.querySelectorAll("select");
+  function filter() {
+    for (const row of document.querySelectorAll<HTMLElement>(".entry")) {
+      row.hidden = Boolean(
+        (month.value && row.dataset.month !== month.value) ||
+        (topic.value && !JSON.parse(row.dataset.tags!).includes(topic.value)),
+      );
+    }
+    document
+      .querySelector("#empty")
+      ?.toggleAttribute(
+        "hidden",
+        !!document.querySelector(".entry:not([hidden])"),
+      );
+  }
+  if (month) {
+    month.onchange = topic.onchange = filter;
+    filter();
+  }
+</script>

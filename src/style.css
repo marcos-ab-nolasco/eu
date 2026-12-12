@@ -1,0 +1,271 @@
+:root {
+  --paper: #faf9f2;
+  --ink: #28362f;
+  --accent: #234c39;
+  --muted: #526759;
+  --sky: #d6ebf5;
+  --far: #b2cfdf;
+  --mid: #83acbf;
+  --near: #587f91;
+  --pine: #527366;
+  --moss: #304d40;
+  --serif: "Source Serif 4 Variable", Georgia, serif;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0c2030;
+  --ink: #f2efe2;
+  --accent: #f8f2db;
+  --muted: #b4c9c5;
+  --sky: #355668;
+  --far: #365568;
+  --mid: #274357;
+  --near: #1c3644;
+  --pine: #162f30;
+  --moss: #102324;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(var(--paper) max(45%, 100% - 490px), var(--sky));
+  color: var(--ink);
+  font:
+    18px/1.55 "Source Sans 3 Variable",
+    sans-serif;
+}
+header,
+main,
+footer {
+  width: min(86%, 1020px);
+  margin-inline: auto;
+}
+header,
+nav,
+footer,
+.heading,
+.entry,
+.filters {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 38px);
+}
+header {
+  padding-top: clamp(20px, 4vh, 48px);
+}
+.brand,
+i {
+  margin-right: auto;
+}
+.brand svg {
+  display: block;
+  width: 56px;
+}
+a,
+button {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover,
+a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.38em;
+  text-decoration-color: #ac925c;
+}
+.language {
+  font-size: 0.88em;
+  color: var(--muted);
+}
+.active {
+  font-weight: 700;
+  color: var(--accent);
+}
+button {
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+}
+button svg {
+  width: 23px;
+}
+[hidden],
+.sun,
+[data-theme="dark"] .moon,
+html:not([data-theme="dark"]) .leo {
+  display: none;
+}
+[data-theme="dark"] .sun {
+  display: block;
+}
+main {
+  flex: 1;
+  padding-block: clamp(58px, 10vh, 130px) 36px;
+}
+.intro {
+  margin: 2vh 0 clamp(64px, 11vh, 145px);
+}
+h1 {
+  font: 460 clamp(40px, 5vw, 64px)/1.08 var(--serif);
+  letter-spacing: -0.045em;
+  color: var(--accent);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.intro h1 {
+  font-size: clamp(39px, 8vw, 98px);
+}
+.intro p {
+  font: clamp(20px, 2.4vw, 29px)/1.48 var(--serif);
+  max-width: 36ch;
+  margin: 22px 0;
+}
+.heading,
+.entry {
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 33%, transparent);
+}
+.heading a,
+footer,
+time,
+#empty {
+  font-size: 16px;
+  color: var(--muted);
+}
+h2 {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin: 0;
+}
+.entry {
+  font: 23px var(--serif);
+  padding-top: 14px;
+}
+time {
+  font-family: "Source Sans 3 Variable", sans-serif;
+  white-space: nowrap;
+}
+.filters {
+  flex-wrap: wrap;
+  padding-top: 20px;
+}
+select {
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  padding: 6px;
+  max-width: 100%;
+}
+article {
+  max-width: 65ch;
+  font: 21px/1.7 var(--serif);
+  overflow-wrap: anywhere;
+}
+article h1 {
+  margin-block: 0.5em;
+}
+article h2 {
+  font: 500 1.5em var(--serif);
+  text-transform: none;
+  letter-spacing: normal;
+}
+article a {
+  text-decoration: underline;
+}
+article img {
+  max-width: 100%;
+}
+pre,
+.katex-display {
+  overflow: auto;
+}
+footer {
+  padding-top: 22px;
+}
+i {
+  font: italic 20px var(--serif);
+}
+.scene {
+  position: relative;
+  overflow: hidden;
+  height: clamp(175px, 17vw, 340px);
+}
+.land {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 740px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.leo {
+  position: absolute;
+  left: 24%;
+  top: 2%;
+  width: min(16%, 20vh);
+  max-height: 52%;
+  color: #ffe6ac;
+}
+@media (max-width: 640px) {
+  header,
+  nav,
+  footer {
+    font-size: 15px;
+    gap: 12px;
+  }
+  header,
+  main,
+  footer {
+    width: 90%;
+  }
+  .brand svg {
+    width: 38px;
+  }
+  button {
+    padding: 3px;
+  }
+  .entry {
+    display: block;
+  }
+  time {
+    display: block;
+    margin-top: 5px;
+  }
+  i {
+    font-size: 16px;
+  }
+  h2 {
+    font-size: 12px;
+    letter-spacing: 0.09em;
+  }
+  .heading a {
+    font-size: 14px;
+  }
+  article {
+    font-size: 19px;
+  }
+  .leo {
+    width: 120px;
+    left: 14%;
+  }
+  .land {
+    height: 78%;
+  }
+}
+@media (max-width: 370px) {
+  header,
+  nav {
+    gap: 7px;
+    font-size: 14px;
+  }
+}

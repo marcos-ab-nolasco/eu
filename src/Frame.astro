@@ -1,0 +1,116 @@
+---
+import { base, routes } from "./library";
+import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/source-serif-4/wght-italic.css";
+import "@fontsource-variable/source-sans-3";
+import "./style.css";
+import Landscape from "./Landscape.astro";
+const { lang, labels, page, alternate, title } = Astro.props;
+const en = lang === "en";
+---
+
+<!doctype html>
+<html lang={en ? "en" : "pt-BR"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page?(title||labels[page])+' · ':''}Marcos Nolasco</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      href={base + "rss.xml"}
+      title="Marcos Nolasco"
+    />
+    <script is:inline>
+      const system = matchMedia("(prefers-color-scheme: dark)");
+      function sync() {
+        let theme;
+        try {
+          theme = localStorage.getItem("eu-theme");
+        } catch {}
+        document.documentElement.dataset.theme =
+          theme || (system.matches ? "dark" : "light");
+      }
+      sync();
+      system.onchange = sync;
+    </script>
+  </head>
+  <body>
+    <header>
+      <a
+        class="brand"
+        href={base + routes[lang][0]}
+        aria-label="Marcos Nolasco"
+      >
+        <svg
+          viewBox="0 0 60 60"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <circle cx="28" cy="30" r="21" />
+          <ellipse
+            cx="33"
+            cy="30"
+            rx="19"
+            ry="23"
+            transform="rotate(35 33 30)"
+            stroke="#b28d50"
+          />
+        </svg>
+      </a>
+      <nav>
+        {labels.map((label, i) => (
+          <a
+            href={base + routes[lang][i]}
+            aria-current={page === i ? "page" : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <a
+        class="language"
+        href={base + alternate}
+        aria-label={en ? "Português" : "English"}
+      >
+        <span class:list={{ active: !en }}>PT</span> /{" "}
+        <span class:list={{ active: en }}>EN</span>
+      </a>
+      <button aria-label={en ? "Toggle dark mode" : "Alternar modo escuro"}>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        >
+          <path class="moon" d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z" />
+          <g class="sun">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+          </g>
+        </svg>
+      </button>
+    </header>
+    <script is:inline>
+      document.querySelector("button").onclick = () => {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        try {
+          localStorage.setItem("eu-theme", root.dataset.theme);
+        } catch {}
+      };
+    </script>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <i lang="pt-BR">Ao que me move.</i>
+      <a href="https://github.com/marcos-ab-nolasco">GitHub</a>
+      <a href="https://br.linkedin.com/in/caro-marks">LinkedIn</a>
+    </footer>
+    <Landscape />
+  </body>
+</html>
