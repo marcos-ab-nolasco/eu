@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marcos Nolasco · Quatro estudos</title>
+<style>
+*{box-sizing:border-box}body{background:#e1e4de;margin:3%;font:14px system-ui;color:#233e33}main{display:grid;grid-template-columns:1fr 1fr;gap:2vw}section{container-type:inline-size;min-width:0}button{font:inherit;background:none;border:none;color:inherit;padding:12px 0;cursor:pointer;width:100%;text-align:left}button:after{content:'Ampliar ↗';float:right}body.zoom main{display:block}.zoom section:not(.active){display:none}.active button:after{content:'Ver todas ↙'}article{position:relative;background:#faf8ef;padding:4cqw 7cqw;font:2cqw system-ui;overflow:hidden}header,footer,p{display:flex;align-items:center;justify-content:space-between}header{height:7cqw}svg{width:6cqw;height:6cqw}div{height:44cqw;display:flex;flex-direction:column;justify-content:center;position:relative}h1{font:8cqw/1 Georgia;margin:0 0 2cqw;letter-spacing:-.4cqw}small{font:2.5cqw/1.5 Georgia}h2{font:500 1.7cqw system-ui;letter-spacing:.25cqw;text-transform:uppercase}p,footer{border-top:1px solid #80988866;padding:1.6cqw 0;margin:0}p{font:2.7cqw Georgia}time,footer{font:1.65cqw system-ui}footer{margin-top:4cqw}i{font:italic 2cqw Georgia}.a div{border-left:1px solid #a89d77;padding-left:5cqw;margin:4cqw 0;height:36cqw}.a h1{font-style:italic}.b{text-align:center;color:#254b38;background:#f6f7ef}.b div svg{width:11cqw;height:11cqw;margin:0 auto 2cqw}.b h1{font-size:6cqw}.c{background:linear-gradient(#cce4f1,#f9fcfb 62%);color:#153957}.c h1{font:500 6cqw system-ui;letter-spacing:-.3cqw}.sky,.ridge{position:absolute;pointer-events:none}.sky{width:31cqw;height:23cqw;right:4%;top:19%}.ridge{width:100%;height:28cqw;left:0;bottom:0}.d{background:linear-gradient(#f9faf4 65%,#dcebf0);color:#174331}.d footer{position:relative;margin-top:4cqw;border:0}.d .sky{opacity:.36;width:19cqw;top:12%}.d h1{font-size:7cqw}.d div{height:38cqw}.d p{position:relative}.d svg.ridge{height:12cqw;opacity:.42}@media(max-width:850px){main{display:block}}
+
+.d{padding-bottom:18cqw;background:linear-gradient(#fafbf5 55%,#d5eaf7 86%,#fff)}
+.d svg.ridge{height:19cqw;opacity:1}
+.d .sky{opacity:0}
+.night .d{background:linear-gradient(#091c2b,#19394a 72%,#567790);color:#f3f1dd}
+.night .d .sky{opacity:1;color:#ffe6a6}
+.night .ridge{filter:brightness(.48) saturate(.8)}
+aside{margin:14px 0}select{padding:7px;background:#fafaf4;color:inherit;border:1px solid #a2b8ac;max-width:100%}
+</style>
+<strong>Marcos Nolasco　 /　 Estudos de página inicial</strong><aside><label>Proposta D　<select id="tema"><option>Dia</option><option>Noite</option></select></label>　<label>Rodapé　<select id="frase"><option>Ao que me move.</option><option>Levo adiante o que me move.</option><option>O que me encanta, cultivo.</option><option>Curioso por natureza. Constante por escolha.</option><option>Sem frase</option></select></label></aside><main></main>
+<script>
+const ring='<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="28" cy="30" r="21"/><ellipse cx="33" cy="30" rx="19" ry="23" transform="rotate(35 33 30)" stroke="#a9874d"/></svg>'
+const book='<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14Q19 12 30 22Q41 12 54 14V45Q40 43 30 51Q20 43 6 45ZM30 22V51M12 8Q23 9 30 17Q37 9 48 8"/></svg>'
+const stars=[[8,69],[49,45],[59,65],[107,71],[103,47],[91,32],[98,14],[116,8],[125,19]]
+const sky='<svg class="sky" viewBox="0 0 135 90">'+(stars.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(j===3?2.5:1.4)+'" fill="currentColor"/>').join(''))+'</svg>'
+const forest=Array.from({length:201},(_,i)=>{
+ const x=i*3,y=80+12*Math.sin(i/48)-8*Math.cos(i/31),h=4+9*Math.sin(i*73)**2
+ return `M${x-4} 101V${y+5}l4 -${h} 4 ${h}V101Z`
+}).join('')
+const ridge='<svg class="ridge" viewBox="0 0 600 100" preserveAspectRatio="none"><path fill="#bdd8e5" d="M0 48L72 32 126 44 235 64 321 55 395 30 413 35 510 5 600 31V100H0Z"/><path fill="#83aabb" d="M0 40L90 52 180 79 324 68 446 49 495 58 600 26V100H0Z"/><path fill="#39655c" d="M0 63Q180 103 350 83T600 50V100H0Z"/><path fill="#1c4239" d="'+forest+'"/></svg>'
+;['Livro','Aliança','Leão','Aliança · Leão · Livro'].forEach((label,n)=>{
+let id='abcd'[n]
+document.querySelector('main').insertAdjacentHTML('beforeend',`<section><button>${id.toUpperCase()}　${label}</button><article class="${id}">${n===3?ridge:''}${n>1?sky:''}<header>${[book,'MN','✧　 MN',ring][n]}<span>Início　　 Textos　　 Sobre　　　 PT / EN</span></header><div>${n===1?ring:''}<h1>Marcos Nolasco</h1><small>Engenheiro de software. Trabalho com<br>sistemas financeiros e inteligência artificial.</small></div><h2>Textos selecionados</h2><p>Silêncio e Entropia <time>23 jan 2025 ↗</time></p><p>Hello World — OpenClaw onboarding <time>16 fev 2026 ↗</time></p><footer><i>Ao que me move.</i> Email　 GitHub　 LinkedIn</footer></article></section>`)
+})
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{b.parentElement.classList.toggle('active');document.body.classList.toggle('zoom');scrollTo(0,0)})
+document.querySelector('#tema').onchange=e=>document.body.classList.toggle('night',e.target.selectedIndex===1)
+document.querySelector('#frase').onchange=e=>document.querySelectorAll('footer i').forEach(i=>i.textContent=e.target.selectedIndex===4?'':e.target.value)
+</script></html>
