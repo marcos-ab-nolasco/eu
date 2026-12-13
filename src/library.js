@@ -1,7 +1,7 @@
 export const base = import.meta.env.BASE_URL;
 export const routes = {
-  pt: ["", "textos/", "sobre/"],
-  en: ["en/", "en/writing/", "en/about/"],
+  pt: { home: "", writing: "textos/", about: "sobre/" },
+  en: { home: "en/", writing: "en/writing/", about: "en/about/" },
 };
 export const posts = Object.entries(
   import.meta.glob("./posts/*/*.md", { eager: true }),
@@ -29,7 +29,7 @@ export const posts = Object.entries(
       published,
       archiveOrder,
       day: published?.toISOString().slice(0, 10),
-      route: routes[lang][1] + slug + "/",
+      route: routes[lang].writing + slug + "/",
       Content: module.Content,
     };
   })

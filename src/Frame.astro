@@ -14,7 +14,17 @@ const en = lang === "en";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{page?(title||labels[page])+' · ':''}Marcos Nolasco</title>
+    <title>{page !== 'home' ? (title||labels[page])+' · ':''}Marcos Nolasco</title>
+    <meta
+      name="description"
+      content={
+        title
+          ? title + " · Marcos Nolasco"
+          : en
+            ? "Marcos Nolasco, software engineer. Writing about programming, physics, artificial intelligence and everyday life."
+            : "Marcos Nolasco, engenheiro de software. Textos sobre programação, física, inteligência artificial e cotidiano."
+      }
+    />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link
       rel="alternate"
@@ -40,7 +50,7 @@ const en = lang === "en";
     <header>
       <a
         class="brand"
-        href={base + routes[lang][0]}
+        href={base + routes[lang].home}
         aria-label="Marcos Nolasco"
       >
         <svg
@@ -61,7 +71,7 @@ const en = lang === "en";
         </svg>
       </a>
       <nav>
-        {labels.map((label, i) => (
+        {Object.entries(labels).map(([i, label]) => (
           <a
             href={base + routes[lang][i]}
             aria-current={page === i ? "page" : undefined}

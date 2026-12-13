@@ -5,7 +5,7 @@ import Frame from "../Frame.astro";
 import "katex/dist/katex.min.css";
 export function getStaticPaths() {
   return Object.entries(routes).flatMap(([lang, paths]) => [
-    ...paths.map((route, page) => ({
+    ...Object.entries(paths).map(([page, route]) => ({
       params: { path: route.slice(0, -1) || undefined },
       props: { lang, page },
     })),
@@ -13,7 +13,7 @@ export function getStaticPaths() {
       .filter((p) => p.lang === lang)
       .map((post) => ({
         params: { path: post.route.slice(0, -1) },
-        props: { lang, page: 1, post },
+        props: { lang, page: "writing", post },
       })),
   ]);
 }
@@ -21,13 +21,26 @@ const { lang, page, post } = Astro.props;
 const en = lang === "en";
 const t = (pt, english) => (en ? english : pt);
 const labels = en
-  ? ["Home", "Writing", "About"]
-  : ["Início", "Textos", "Sobre"];
+  ? { home: "Home", writing: "Writing", about: "About" }
+  : { home: "Início", writing: "Textos", about: "Sobre" };
 const entries = archive(lang);
 const months = [
   ...new Set(entries.filter((p) => p.day).map((p) => p.day.slice(0, 7))),
 ];
-const tags = [...new Set(entries.flatMap((p) => p.tags))].sort();
+const periods = [...new Set(months.flatMap((m) => [m.slice(0, 4), m]))];
+const translations = en
+  ? {
+      Física: "Physics",
+      Programação: "Programming",
+      "Meio ambiente": "Environment",
+      Cotidiano: "Everyday life",
+      Escrita: "Writing",
+      Rotina: "Routine",
+    }
+  : { AI: "IA" };
+const tags = [...new Set(entries.flatMap((p) => p.tags))]
+  .map((value) => ({ value, label: translations[value] ?? value }))
+  .sort((a, b) => a.label.localeCompare(b.label, lang));
 const other = en ? "pt" : "en";
 const alternate =
   posts.find((p) => p.slug === post?.slug && p.lang === other)?.route ??
@@ -43,7 +56,7 @@ const Content = post?.Content;
 ---
 
 <Frame {lang} {labels} {page} {alternate} title={post?.title}>
-  {page === 0 && (
+  {page === "home" && (
     <section class="intro">
       <h1>Marcos Nolasco</h1>
       <p>
@@ -58,9 +71,9 @@ const Content = post?.Content;
       </p>
     </section>
   )}
-  {page === 2 && (
+  {page === "about" && (
     <article class="about">
-      <h1>{labels[2]}</h1>
+      <h1>{labels.about}</h1>
       <img
         class="portrait"
         src={portrait.src}
@@ -100,7 +113,7 @@ const Content = post?.Content;
   )}
   {post && (
     <article>
-      <a href={base + routes[lang][1]}>← {labels[1]}</a>
+      <a href={base + routes[lang].writing}>← {labels.writing}</a>
       <h1>{post.title}</h1>
       {post.day && <time datetime={post.day}>{format(post.published)}</time>}
       {post.archiveOrder && (
@@ -114,24 +127,26 @@ const Content = post?.Content;
       <Content />
     </article>
   )}
-  {!post && page !== 2 && (
+  {!post && page !== "about" && (
     <section>
       <div class="heading">
-        {page === 0 ? (
+        {page === "home" ? (
           <h2>{t("Textos recentes", "Recent writing")}</h2>
         ) : (
-          <h1>{labels[1]}</h1>
+          <h1>{labels.writing}</h1>
         )}
-        <a href={base + (page === 0 ? routes[lang][1] : "rss.xml")}>
-          {page === 0 ? t("Todos os textos →", "All writing →") : "RSS ↗"}
+        <a href={base + (page === "home" ? routes[lang].writing : "rss.xml")}>
+          {page === "home" ? t("Todos os textos →", "All writing →") : "RSS ↗"}
         </a>
       </div>
-      {page === 1 && entries.length > 0 && (
+      {page === "writing" && entries.length > 0 && (
         <div class="filters">
-          <select aria-label={t("Mês", "Month")}>
-            <option value="">{t("Todos os meses", "All months")}</option>
-            {months.map((m) => (
-              <option value={m}>{format(new Date(m + "-01"), false)}</option>
+          <select aria-label={t("Ano ou mês", "Year or month")}>
+            <option value="">{t("Todas as datas", "All dates")}</option>
+            {periods.map((m) => (
+              <option value={m}>
+                {m.length === 4 ? m : format(new Date(m + "-01"), false)}
+              </option>
             ))}
             {entries.some((p) => !p.day) && (
               <option value="undated">{t("Sem data", "Undated")}</option>
@@ -140,12 +155,12 @@ const Content = post?.Content;
           <select aria-label={t("Assunto", "Topic")}>
             <option value="">{t("Todos os assuntos", "All topics")}</option>
             {tags.map((tag) => (
-              <option>{tag}</option>
+              <option value={tag.value}>{tag.label}</option>
             ))}
           </select>
         </div>
       )}
-      {entries.slice(0, page === 0 ? 3 : undefined).map((p) => (
+      {entries.slice(0, page === "home" ? 3 : undefined).map((p) => (
         <a
           class="entry"
           href={base + p.route}
@@ -171,7 +186,7 @@ const Content = post?.Content;
   function filter() {
     for (const row of document.querySelectorAll<HTMLElement>(".entry")) {
       row.hidden = Boolean(
-        (month.value && row.dataset.month !== month.value) ||
+        (month.value && !row.dataset.month?.startsWith(month.value)) ||
         (topic.value && !JSON.parse(row.dataset.tags!).includes(topic.value)),
       );
     }
