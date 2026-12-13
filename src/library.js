@@ -9,13 +9,14 @@ export const posts = Object.entries(
   .map(([path, module]) => {
     const [, , lang, file] = path.split("/");
     const slug = file.slice(0, -3);
-    const { title, date, tags = [] } = module.frontmatter;
-    const published = new Date(date);
+    const { title, date, archiveOrder, tags = [] } = module.frontmatter;
+    const published = date == null ? undefined : new Date(date);
     if (
       !routes[lang] ||
       !title ||
-      !date ||
-      isNaN(+published) ||
+      (!published && archiveOrder == null) ||
+      (archiveOrder != null && !Number.isInteger(archiveOrder)) ||
+      (published && isNaN(+published)) ||
       !Array.isArray(tags) ||
       !/^[a-z0-9-]+$/.test(slug)
     )
@@ -26,12 +27,18 @@ export const posts = Object.entries(
       title,
       tags,
       published,
-      day: published.toISOString().slice(0, 10),
+      archiveOrder,
+      day: published?.toISOString().slice(0, 10),
       route: routes[lang][1] + slug + "/",
       Content: module.Content,
     };
   })
-  .sort((a, b) => b.published - a.published);
+  // Keep the original LinkedIn sequence after new, dated posts.
+  .sort((a, b) => {
+    if (a.archiveOrder == null && b.archiveOrder == null)
+      return b.published - a.published;
+    return (a.archiveOrder ?? 0) - (b.archiveOrder ?? 0);
+  });
 export function archive(lang) {
   return posts.filter(
     (p) =>

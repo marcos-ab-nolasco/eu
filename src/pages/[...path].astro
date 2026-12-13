@@ -1,4 +1,5 @@
 ---
+import portrait from "../images/marcos.webp";
 import { base, routes, posts, archive } from "../library";
 import Frame from "../Frame.astro";
 import "katex/dist/katex.min.css";
@@ -23,7 +24,9 @@ const labels = en
   ? ["Home", "Writing", "About"]
   : ["Início", "Textos", "Sobre"];
 const entries = archive(lang);
-const months = [...new Set(entries.map((p) => p.day.slice(0, 7)))];
+const months = [
+  ...new Set(entries.filter((p) => p.day).map((p) => p.day.slice(0, 7))),
+];
 const tags = [...new Set(entries.flatMap((p) => p.tags))].sort();
 const other = en ? "pt" : "en";
 const alternate =
@@ -56,8 +59,16 @@ const Content = post?.Content;
     </section>
   )}
   {page === 2 && (
-    <article>
+    <article class="about">
       <h1>{labels[2]}</h1>
+      <img
+        class="portrait"
+        src={portrait.src}
+        width={portrait.width}
+        height={portrait.height}
+        alt="Marcos Nolasco"
+        loading="eager"
+      />
       <p>
         {t(
           "Minha formação é em Física. Por enquanto, trabalho com programação.",
@@ -82,13 +93,24 @@ const Content = post?.Content;
           "I write here about whatever sparks my curiosity.",
         )}
       </p>
+      <a href={base + "cv/marcos-nolasco-" + lang + ".pdf"} download>
+        {t("Baixar currículo (PDF)", "Download résumé (PDF)")}
+      </a>
     </article>
   )}
   {post && (
     <article>
       <a href={base + routes[lang][1]}>← {labels[1]}</a>
       <h1>{post.title}</h1>
-      <time datetime={post.day}>{format(post.published)}</time>
+      {post.day && <time datetime={post.day}>{format(post.published)}</time>}
+      {post.archiveOrder && (
+        <p class="origin">
+          {t(
+            "Adaptado de uma publicação no LinkedIn.",
+            "Adapted from a LinkedIn post.",
+          )}
+        </p>
+      )}
       <Content />
     </article>
   )}
@@ -111,6 +133,9 @@ const Content = post?.Content;
             {months.map((m) => (
               <option value={m}>{format(new Date(m + "-01"), false)}</option>
             ))}
+            {entries.some((p) => !p.day) && (
+              <option value="undated">{t("Sem data", "Undated")}</option>
+            )}
           </select>
           <select aria-label={t("Assunto", "Topic")}>
             <option value="">{t("Todos os assuntos", "All topics")}</option>
@@ -124,13 +149,13 @@ const Content = post?.Content;
         <a
           class="entry"
           href={base + p.route}
-          data-month={p.day.slice(0, 7)}
+          data-month={p.day?.slice(0, 7) ?? "undated"}
           data-tags={JSON.stringify(p.tags)}
         >
           <span lang={p.lang}>
             {p.title} {p.lang !== lang && <small>{p.lang.toUpperCase()}</small>}
           </span>
-          <time datetime={p.day}>{format(p.published)}</time>
+          {p.day && <time datetime={p.day}>{format(p.published)}</time>}
         </a>
       ))}
       <p id="empty" hidden={entries.length > 0}>

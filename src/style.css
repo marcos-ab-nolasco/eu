@@ -234,7 +234,7 @@ i {
   button {
     padding: 3px;
   }
-  .entry {
+  .entry:not([hidden]) {
     display: block;
   }
   time {
@@ -268,4 +268,47 @@ i {
     gap: 7px;
     font-size: 14px;
   }
+}
+article.about {
+  max-width: none;
+  display: flow-root;
+}
+.about p {
+  max-width: 55ch;
+}
+.portrait {
+  float: right;
+  width: 35%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 80%;
+  margin: 0 0 2rem 6%;
+}
+@media (max-width: 760px) {
+  .portrait {
+    float: none;
+    display: block;
+    width: min(100%, 380px);
+    aspect-ratio: 5 / 4;
+    object-position: 50% 70%;
+    margin: 1.5rem 0;
+  }
+}
+.origin {
+  font:
+    16px/1.5 "Source Sans 3 Variable",
+    sans-serif;
+  color: var(--muted);
+  margin: 0 0 2rem;
+}
+article pre {
+  padding: 1rem;
+  font-size: 0.8em;
+}
+.entry small {
+  font:
+    600 13px "Source Sans 3 Variable",
+    sans-serif;
+  color: var(--muted);
 }

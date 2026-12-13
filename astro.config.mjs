@@ -12,7 +12,13 @@ export default defineConfig({
   vite: {
     server: {
       fs: {
-        deny: ["**/privado/**", "**/.env*", "**/*.{crt,pem}", "**/.git/**"],
+        deny: [
+          "**/assets/portraits/**",
+          "**/privado/**",
+          "**/.env*",
+          "**/*.{crt,pem}",
+          "**/.git/**",
+        ],
       },
     },
   },

@@ -41,3 +41,7 @@ Publicar antes de ampliar o escopo. A estreia independe de projetos pessoais con
 ## Acervo em avaliação
 
 O perfil público https://br.linkedin.com/in/caro-marks lista artigos sobre WSL2 (2024), Silêncio e Entropia (2025) e OpenClaw (2026). Revisar os originais antes de republicar. O post em inglês sobre a experiência com OpenClaw pode complementar o artigo. Os títulos no estudo visual são ilustrativos.
+
+## Depois da estreia
+
+Avaliar a [integração com o LinkedIn](linkedin.md) para divulgar textos do site e importar o acervo anterior.
